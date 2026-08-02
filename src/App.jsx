@@ -1,18 +1,8 @@
-import AddPost from "./components/AddPost";
-import PostList from "./components/PostList";
+import Home from "./pages/Home";
+import "./styles/app.css";
 
 function App() {
-  return (
-    <div className="container">
-      <h1 className="title">📋 Redux Toolkit Post Manager</h1>
-
-      <AddPost />
-
-      <hr className="divider" />
-
-      <PostList />
-    </div>
-  );
+  return <Home />;
 }
 
 export default App;

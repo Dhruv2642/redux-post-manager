@@ -1,56 +1,38 @@
-import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { addPost } from "../features/posts/postSlice";
+import "./../styles/app.css";
 
-function AddPost() {
-  const [title, setTitle] = useState("");
-  const [platform, setPlatform] = useState("");
-
-  const dispatch = useDispatch();
-
-  const handleSubmit = () => {
-    if (title.trim() === "" || platform.trim() === "") {
-      alert("Please fill all fields");
-      return;
-    }
-
-    dispatch(
-      addPost({
-        id: Date.now(),
-        title,
-        platform,
-      })
-    );
-
-    setTitle("");
-    setPlatform("");
-  };
-
+export default function AddPost() {
   return (
-    <>
-      <h2 className="section-title">Create New Post</h2>
+
+    <div className="add-post">
+
+      <h2>Add New Post</h2>
 
       <input
-        className="input"
         type="text"
-        placeholder="Enter Post Title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
+        placeholder="Post Title"
       />
 
-      <input
-        className="input"
-        type="text"
-        placeholder="Enter Platform"
-        value={platform}
-        onChange={(e) => setPlatform(e.target.value)}
-      />
+      <textarea
+        placeholder="Write something..."
+      ></textarea>
 
-      <button className="btn" onClick={handleSubmit}>
-        Add Post
+      <select>
+
+        <option>React</option>
+
+        <option>Redux</option>
+
+        <option>JavaScript</option>
+
+        <option>CSS</option>
+
+      </select>
+
+      <button>
+        Publish Post
       </button>
-    </>
+
+    </div>
+
   );
 }
-
-export default AddPost;

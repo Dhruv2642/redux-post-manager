@@ -1,37 +1,34 @@
-import { useSelector, useDispatch } from "react-redux";
-import { deletePost } from "../features/posts/postSlice";
+import { useSelector } from "react-redux";
+import { selectFilteredPosts } from "../features/selectors";
 
-function PostList() {
-  const posts = useSelector((state) => state.posts.posts);
+import PostCard from "./PostCard";
 
-  const dispatch = useDispatch();
+export default function PostList() {
+
+  const posts = useSelector(selectFilteredPosts);
 
   return (
-    <>
-      <h2 className="section-title">Posts</h2>
+
+    <section className="posts">
 
       {posts.length === 0 ? (
-        <p className="empty">No posts available.</p>
+
+        <h2>No Posts Found</h2>
+
       ) : (
+
         posts.map((post) => (
-          <div className="card" key={post.id}>
-            <h3>{post.title}</h3>
 
-            <p className="platform">
-              <strong>Platform:</strong> {post.platform}
-            </p>
+          <PostCard
+            key={post.id}
+            post={post}
+          />
 
-            <button
-              className="delete-btn"
-              onClick={() => dispatch(deletePost(post.id))}
-            >
-              Delete
-            </button>
-          </div>
         ))
+
       )}
-    </>
+
+    </section>
+
   );
 }
-
-export default PostList;
