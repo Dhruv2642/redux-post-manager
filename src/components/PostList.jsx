@@ -1,34 +1,26 @@
 import { useSelector } from "react-redux";
 import { selectFilteredPosts } from "../features/selectors";
-
 import PostCard from "./PostCard";
 
 export default function PostList() {
-
   const posts = useSelector(selectFilteredPosts);
 
   return (
-
-    <section className="posts">
+    <div>
+      <h2>Posts</h2>
 
       {posts.length === 0 ? (
-
-        <h2>No Posts Found</h2>
-
+        <p>No posts available.</p>
       ) : (
-
-        posts.map((post) => (
-
-          <PostCard
-            key={post.id}
-            post={post}
-          />
-
-        ))
-
+        <div className="posts-container">
+          {posts.map((post) => (
+            <PostCard
+              key={post.id}
+              post={post}
+            />
+          ))}
+        </div>
       )}
-
-    </section>
-
+    </div>
   );
 }

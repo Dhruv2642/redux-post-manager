@@ -1,38 +1,43 @@
-import "./../styles/app.css";
+import { useSelector } from "react-redux";
+import {
+  selectTotalPosts,
+  selectReduxCount,
+  selectPopularCount,
+} from "../features/selectors";
 
 export default function Statistics() {
+  const total = useSelector(selectTotalPosts);
+  const redux = useSelector(selectReduxCount);
+  const popular = useSelector(selectPopularCount);
 
   return (
-
-    <section className="statistics">
+    <div className="statistics">
 
       <h2>Statistics</h2>
 
-      <div className="stats-grid">
+      <table>
 
-        <div className="stat-card">
-          <h3>Total Posts</h3>
-          <p>12</p>
-        </div>
+        <tbody>
 
-        <div className="stat-card">
-          <h3>Popular Posts</h3>
-          <p>3</p>
-        </div>
+          <tr>
+            <td>Total Posts</td>
+            <td>{total}</td>
+          </tr>
 
-        <div className="stat-card">
-          <h3>Redux Posts</h3>
-          <p>5</p>
-        </div>
+          <tr>
+            <td>Redux Posts</td>
+            <td>{redux}</td>
+          </tr>
 
-        <div className="stat-card">
-          <h3>Average Likes</h3>
-          <p>27</p>
-        </div>
+          <tr>
+            <td>Popular Posts</td>
+            <td>{popular}</td>
+          </tr>
 
-      </div>
+        </tbody>
 
-    </section>
+      </table>
 
+    </div>
   );
 }

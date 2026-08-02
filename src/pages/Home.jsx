@@ -1,27 +1,56 @@
+import { useState } from "react";
 import Dashboard from "../components/Dashboard";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import AddPost from "../components/AddPost";
-import PostsList from "../components/PostList";
-import Statistics from "../components/Statistics";
-import PerformancePanel from "../components/PerformancePanel";
+import PostList from "../components/PostList";
+import PlatformPage from "../components/PlatformPage";
 
 export default function Home() {
+  const [view, setView] = useState("posts");
+
   return (
     <div className="container">
+
       <Dashboard />
 
-      <SearchBar />
+      <div className="toggle-buttons">
 
-      <CategoryFilter />
+        <button
+          className={view === "posts" ? "active" : ""}
+          onClick={() => setView("posts")}
+        >
+          Posts
+        </button>
 
-      <AddPost />
+        <button
+          className={view === "platforms" ? "active" : ""}
+          onClick={() => setView("platforms")}
+        >
+          Platforms
+        </button>
 
-      <PostsList />
+      </div>
 
-      <Statistics />
+      {view === "posts" ? (
+        <>
+          <SearchBar />
+          <CategoryFilter />
 
-      <PerformancePanel />
+          <div className="main-content">
+            <div className="left-panel">
+              <AddPost />
+            </div>
+
+            <div className="right-panel">
+              <PostList />
+            </div>
+          </div>
+        </>
+      ) : (
+        <PlatformPage />
+      )}
+
     </div>
   );
 }

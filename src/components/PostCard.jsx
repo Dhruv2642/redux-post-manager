@@ -1,55 +1,42 @@
 import React from "react";
 import { useDispatch } from "react-redux";
-
-import {
-  likePost,
-  deletePost,
-} from "../features/postSlice";
+import { likePost, deletePost } from "../features/postSlice";
 
 const PostCard = React.memo(({ post }) => {
-
   const dispatch = useDispatch();
 
-  console.log("Rendering:", post.title);
-
   return (
-
     <div className="post-card">
-
-      <h2>{post.title}</h2>
+      <h3>{post.title}</h3>
 
       <p>{post.description}</p>
 
-      <div className="post-footer">
+      <div className="post-info">
+        <span>
+          <strong>Category:</strong> {post.category}
+        </span>
 
-        <span>❤️ {post.likes}</span>
-
-        <span>{post.category}</span>
-
+        <span>
+          <strong>Likes:</strong> {post.likes}
+        </span>
       </div>
 
-      <div className="actions">
-
+      <div className="post-actions">
         <button
-          onClick={() =>
-            dispatch(likePost(post.id))
-          }
+          className="like-btn"
+          onClick={() => dispatch(likePost(post.id))}
         >
-          ❤️ Like
+          Like
         </button>
 
         <button
-          onClick={() =>
-            dispatch(deletePost(post.id))
-          }
+          className="delete-btn"
+          onClick={() => dispatch(deletePost(post.id))}
         >
-          🗑 Delete
+          Delete
         </button>
-
       </div>
-
     </div>
-
   );
 });
 

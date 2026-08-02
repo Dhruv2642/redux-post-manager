@@ -6,18 +6,18 @@ export default function SearchBar() {
   const dispatch = useDispatch();
 
   const search = useSelector(
-    (state) => state.posts.searchTerm
+    state => state.posts.searchTerm
   );
 
   return (
 
-    <div className="search-section">
+    <div className="search-bar">
 
       <input
         type="text"
+        placeholder="Search Posts..."
         value={search}
-        placeholder="🔍 Search Posts..."
-        onChange={(e) =>
+        onChange={(e)=>
           dispatch(setSearchTerm(e.target.value))
         }
       />
